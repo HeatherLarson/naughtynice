@@ -49,13 +49,13 @@ function Snowflakes() {
 function parseNpub(input: string): string | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
-  
+
   try {
     // If it's already a hex pubkey (64 chars)
     if (/^[a-fA-F0-9]{64}$/.test(trimmed)) {
       return trimmed.toLowerCase();
     }
-    
+
     // Try to decode as npub
     const decoded = nip19.decode(trimmed);
     if (decoded.type === 'npub') {
@@ -76,18 +76,18 @@ function getVerdict(pubkey: string): 'nice' | 'naughty' {
   const hash = pubkey.split('').reduce((acc, char) => {
     return ((acc << 5) - acc) + char.charCodeAt(0);
   }, 0);
-  
+
   // 60% nice, 40% naughty - it's Christmas after all!
   return Math.abs(hash) % 10 < 6 ? 'nice' : 'naughty';
 }
 
 // Profile card component
-function ProfileCard({ 
-  pubkey, 
-  verdict, 
-  position 
-}: { 
-  pubkey: string; 
+function ProfileCard({
+  pubkey,
+  verdict,
+  position
+}: {
+  pubkey: string;
   verdict: 'nice' | 'naughty';
   position: 'left' | 'right';
 }) {
@@ -97,11 +97,11 @@ function ProfileCard({
   const isNice = verdict === 'nice';
 
   return (
-    <Card 
+    <Card
       className={cn(
         "relative overflow-hidden border-2 transition-all duration-500 animate-reveal",
-        isNice 
-          ? "border-christmas-green bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-950/50 dark:to-emerald-900/30" 
+        isNice
+          ? "border-christmas-green bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-950/50 dark:to-emerald-900/30"
           : "border-christmas-red bg-gradient-to-br from-red-50 to-rose-100 dark:from-red-950/50 dark:to-rose-900/30"
       )}
       style={{ animationDelay: position === 'right' ? '0.2s' : '0s' }}
@@ -130,8 +130,8 @@ function ProfileCard({
             <>
               <div className={cn(
                 "relative p-1 rounded-full",
-                isNice 
-                  ? "bg-gradient-to-br from-christmas-green to-christmas-pine" 
+                isNice
+                  ? "bg-gradient-to-br from-christmas-green to-christmas-pine"
                   : "bg-gradient-to-br from-christmas-red to-red-700"
               )}>
                 <Avatar className="w-24 h-24 border-4 border-white dark:border-gray-800">
@@ -141,7 +141,7 @@ function ProfileCard({
                   </AvatarFallback>
                 </Avatar>
               </div>
-              
+
               <div className="space-y-1">
                 <h3 className="font-display text-xl font-bold text-foreground">
                   {displayName}
@@ -156,8 +156,8 @@ function ProfileCard({
               {/* Verdict Badge */}
               <div className={cn(
                 "px-6 py-3 rounded-full font-display text-2xl font-bold uppercase tracking-wider shadow-lg",
-                isNice 
-                  ? "bg-christmas-green text-white" 
+                isNice
+                  ? "bg-christmas-green text-white"
                   : "bg-christmas-red text-white"
               )}>
                 {isNice ? '✨ Nice ✨' : '🔥 Naughty 🔥'}
@@ -165,8 +165,8 @@ function ProfileCard({
 
               {/* Fun message */}
               <p className="text-sm text-muted-foreground italic max-w-xs">
-                {isNice 
-                  ? "Santa has been watching, and this one's getting presents!" 
+                {isNice
+                  ? "Santa has been watching, and this one's getting presents!"
                   : "Uh oh! Someone's getting coal this year..."}
               </p>
             </>
@@ -190,7 +190,7 @@ const Index = () => {
 
   const handleCheck = () => {
     setError('');
-    
+
     const pubkey1 = parseNpub(npub1);
     const pubkey2 = parseNpub(npub2);
 
@@ -221,15 +221,16 @@ const Index = () => {
     <div className="min-h-screen relative overflow-hidden">
       {/* Snowfall effect */}
       <Snowflakes />
-      
+
       {/* Gradient background */}
-      <div className="fixed inset-0 bg-gradient-to-b from-blue-900 via-indigo-900 to-purple-900 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950 -z-10" />
-      
-      {/* Northern lights effect */}
-      <div className="fixed inset-0 opacity-30 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-green-400 rounded-full blur-[128px] animate-pulse" />
-        <div className="absolute top-20 right-1/4 w-72 h-72 bg-blue-400 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-40 left-1/2 w-80 h-80 bg-purple-400 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '2s' }} />
+      <div className="fixed inset-0 bg-gradient-to-b from-red-950 via-green-950 to-red-950 dark:from-red-950 dark:via-green-950 dark:to-red-950 -z-10" />
+
+      {/* Christmas glow effect */}
+      <div className="fixed inset-0 opacity-40 -z-10">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-red-600 rounded-full blur-[128px] animate-pulse" />
+        <div className="absolute top-20 right-1/4 w-72 h-72 bg-green-500 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-40 left-1/2 w-80 h-80 bg-red-500 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className="absolute bottom-20 right-1/3 w-64 h-64 bg-green-600 rounded-full blur-[128px] animate-pulse" style={{ animationDelay: '1.5s' }} />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 py-8 md:py-16">
@@ -241,16 +242,16 @@ const Index = () => {
               <Star className="absolute -top-2 left-1/2 -translate-x-1/2 w-6 h-6 text-christmas-gold fill-christmas-gold" />
             </div>
           </div>
-          
+
           <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 drop-shadow-lg">
             <span className="text-christmas-red">Naughty</span>
             {' '}or{' '}
             <span className="text-christmas-green">Nice</span>
             <span className="text-christmas-gold">?</span>
           </h1>
-          
-          <p className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto">
-            Enter two Nostr npubs and let Santa's magical algorithm determine 
+
+          <p className="text-lg md:text-xl text-green-100 max-w-2xl mx-auto">
+            Enter two Nostr npubs and let Santa's magical algorithm determine
             who's been good and who's getting coal this year! 🎅
           </p>
         </header>
@@ -326,13 +327,13 @@ const Index = () => {
           <div className="max-w-4xl mx-auto">
             {/* Results */}
             <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-8">
-              <ProfileCard 
-                pubkey={results.pubkey1} 
+              <ProfileCard
+                pubkey={results.pubkey1}
                 verdict={verdict1!}
                 position="left"
               />
-              <ProfileCard 
-                pubkey={results.pubkey2} 
+              <ProfileCard
+                pubkey={results.pubkey2}
                 verdict={verdict2!}
                 position="right"
               />
@@ -368,11 +369,11 @@ const Index = () => {
 
         {/* Footer */}
         <footer className="mt-16 text-center">
-          <p className="text-blue-200 text-sm">
+          <p className="text-green-200 text-sm">
             Vibed with{' '}
-            <a 
-              href="https://shakespeare.diy" 
-              target="_blank" 
+            <a
+              href="https://shakespeare.diy"
+              target="_blank"
               rel="noopener noreferrer"
               className="text-christmas-gold hover:underline font-medium"
             >

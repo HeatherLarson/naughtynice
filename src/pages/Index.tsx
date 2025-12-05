@@ -259,69 +259,86 @@ const Index = () => {
         {/* Main content */}
         {!results ? (
           <div className="max-w-2xl mx-auto">
-            <Card className="border-2 border-christmas-gold/30 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm shadow-2xl">
-              <CardContent className="p-6 md:p-8 space-y-6">
-                {/* Input 1 */}
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Gift className="w-4 h-4 text-christmas-red" />
-                    First Contender
-                  </label>
-                  <Input
-                    type="text"
-                    placeholder="npub1..."
-                    value={npub1}
-                    onChange={(e) => setNpub1(e.target.value)}
-                    className="h-12 text-base border-2 focus:border-christmas-gold transition-colors"
-                  />
-                </div>
+            <div className="relative">
+              {/* Decorative holly corners */}
+              <div className="absolute -top-3 -left-3 text-2xl">🎄</div>
+              <div className="absolute -top-3 -right-3 text-2xl">🎄</div>
+              <div className="absolute -bottom-3 -left-3 text-2xl rotate-180">🎄</div>
+              <div className="absolute -bottom-3 -right-3 text-2xl rotate-180">🎄</div>
 
-                {/* VS Divider */}
-                <div className="relative py-4">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t-2 border-dashed border-muted" />
+              <Card className="border-4 border-christmas-gold bg-gradient-to-br from-red-900/95 via-green-900/95 to-red-900/95 backdrop-blur-sm shadow-2xl overflow-hidden">
+                {/* Inner glow border */}
+                <div className="absolute inset-0 bg-gradient-to-br from-christmas-gold/20 via-transparent to-christmas-gold/20 pointer-events-none" />
+
+                {/* Ribbon decoration at top */}
+                <div className="h-2 bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green" />
+
+                <CardContent className="p-6 md:p-8 space-y-6 relative">
+                  {/* Input 1 */}
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-2 text-sm font-medium text-red-100">
+                      <Gift className="w-4 h-4 text-christmas-gold" />
+                      First Contender
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="npub1..."
+                      value={npub1}
+                      onChange={(e) => setNpub1(e.target.value)}
+                      className="h-12 text-base border-2 border-christmas-gold/50 bg-black/30 text-white placeholder:text-white/50 focus:border-christmas-gold focus:bg-black/40 transition-colors"
+                    />
                   </div>
-                  <div className="relative flex justify-center">
-                    <span className="bg-card px-4 py-2 rounded-full text-2xl font-display font-bold text-christmas-gold">
-                      VS
-                    </span>
+
+                  {/* VS Divider */}
+                  <div className="relative py-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t-2 border-dashed border-christmas-gold/40" />
+                    </div>
+                    <div className="relative flex justify-center">
+                      <span className="bg-gradient-to-r from-christmas-red to-christmas-green px-5 py-2 rounded-full text-2xl font-display font-bold text-christmas-gold border-2 border-christmas-gold shadow-lg">
+                        VS
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                {/* Input 2 */}
-                <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Gift className="w-4 h-4 text-christmas-green" />
-                    Second Contender
-                  </label>
-                  <Input
-                    type="text"
-                    placeholder="npub1..."
-                    value={npub2}
-                    onChange={(e) => setNpub2(e.target.value)}
-                    className="h-12 text-base border-2 focus:border-christmas-gold transition-colors"
-                  />
-                </div>
+                  {/* Input 2 */}
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-2 text-sm font-medium text-green-100">
+                      <Gift className="w-4 h-4 text-christmas-gold" />
+                      Second Contender
+                    </label>
+                    <Input
+                      type="text"
+                      placeholder="npub1..."
+                      value={npub2}
+                      onChange={(e) => setNpub2(e.target.value)}
+                      className="h-12 text-base border-2 border-christmas-gold/50 bg-black/30 text-white placeholder:text-white/50 focus:border-christmas-gold focus:bg-black/40 transition-colors"
+                    />
+                  </div>
 
-                {/* Error message */}
-                {error && (
-                  <p className="text-sm text-christmas-red text-center font-medium">
-                    ❌ {error}
-                  </p>
-                )}
+                  {/* Error message */}
+                  {error && (
+                    <p className="text-sm text-red-300 text-center font-medium bg-red-950/50 py-2 px-4 rounded-lg border border-red-500/30">
+                      ❌ {error}
+                    </p>
+                  )}
 
-                {/* Submit button */}
-                <Button
-                  onClick={handleCheck}
-                  disabled={!npub1.trim() || !npub2.trim()}
-                  className="w-full h-14 text-lg font-display font-bold bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green hover:opacity-90 transition-opacity animate-pulse-glow text-white"
-                >
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Check Santa's List
-                  <Sparkles className="w-5 h-5 ml-2" />
-                </Button>
-              </CardContent>
-            </Card>
+                  {/* Submit button */}
+                  <Button
+                    onClick={handleCheck}
+                    disabled={!npub1.trim() || !npub2.trim()}
+                    className="w-full h-14 text-lg font-display font-bold bg-gradient-to-r from-christmas-red via-christmas-gold to-christmas-green hover:opacity-90 transition-opacity animate-pulse-glow text-white border-2 border-christmas-gold/50 shadow-xl"
+                  >
+                    <Sparkles className="w-5 h-5 mr-2" />
+                    Check Santa's List
+                    <Sparkles className="w-5 h-5 ml-2" />
+                  </Button>
+                </CardContent>
+
+                {/* Ribbon decoration at bottom */}
+                <div className="h-2 bg-gradient-to-r from-christmas-green via-christmas-gold to-christmas-red" />
+              </Card>
+            </div>
           </div>
         ) : (
           <div className="max-w-4xl mx-auto">

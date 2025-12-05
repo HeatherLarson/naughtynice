@@ -62,7 +62,18 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				christmas: {
+					red: 'hsl(var(--christmas-red))',
+					green: 'hsl(var(--christmas-green))',
+					gold: 'hsl(var(--christmas-gold))',
+					cream: 'hsl(var(--christmas-cream))',
+					pine: 'hsl(var(--christmas-pine))'
 				}
+			},
+			fontFamily: {
+				sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+				display: ['Playfair Display Variable', 'Playfair Display', 'Georgia', 'serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

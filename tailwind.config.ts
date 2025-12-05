@@ -66,7 +66,6 @@ export default {
 				christmas: {
 					red: 'hsl(var(--christmas-red))',
 					green: 'hsl(var(--christmas-green))',
-					gold: 'hsl(var(--christmas-gold))',
 					cream: 'hsl(var(--christmas-cream))',
 					pine: 'hsl(var(--christmas-pine))'
 				}
